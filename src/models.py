@@ -27,6 +27,7 @@ def get_meta_model(random_state=42):
         iterations=200,
         random_state=random_state,
         verbose=0,
+        allow_writing_files=False,
     )
 
 

@@ -80,7 +80,6 @@ flowchart TD
 │   ├── models.py
 │   ├── evaluate.py
 │   └── explain.py
-├── static/images/
 └── templates/
     └── index.html              # Single-page predictor landing page
 ```
