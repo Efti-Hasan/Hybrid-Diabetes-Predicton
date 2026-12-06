@@ -32,39 +32,7 @@ We followed the core feature pipeline and model family from the reference paper,
 
 ## Architecture Flowchart
 
-```mermaid
-flowchart LR
-    subgraph Data["1. Data & Preprocessing"]
-        direction TB
-        A["PIMA Dataset<br/>(768 rows, 8 features)"] --> B["Zero-to-Median Imputation<br/>+ StandardScaler"]
-        B --> C["ANOVA Top-4 Features<br/>Glucose, BMI, Age, Pregnancies"]
-    end
-
-    C --> D{"Stratified Split<br/>90/10 & 10-Fold CV"}
-
-    subgraph Train["2. In-Fold Training & OOF Stacking"]
-        direction TB
-        E["Training Fold Only<br/>+ SMOTE"] --> H1["Random Forest<br/>(150, depth=8)"]
-        E --> H2["Gradient Boosting<br/>(150, lr=0.01)"]
-        E --> H3["SVC<br/>(C=1.2, prob=True)"]
-        H1 --> I["5-Fold OOF<br/>Predictions"]
-        H2 --> I
-        H3 --> I
-        I --> J["CatBoost Meta-Learner<br/>(lr=0.0001, depth=5, iter=200)"]
-    end
-
-    D -->|"Train"| E
-    D -->|"Unseen Test"| L["Evaluation<br/>Acc, Prec, Rec, F1, AUC, CM"]
-
-    subgraph Out["3. Outputs & XAI"]
-        direction TB
-        K["Stacked Ensemble"] --> L
-        K --> M["SHAP (Global/Local)<br/>+ LIME (Local)"]
-        K --> N["Flask Web App<br/>(Risk + SHAP Chart)"]
-    end
-
-    J --> K
-```
+![Architecture Flowchart](outputs/architecture_flowchart.png)
 
 ---
 
