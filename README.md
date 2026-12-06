@@ -33,30 +33,37 @@ We followed the core feature pipeline and model family from the reference paper,
 ## Architecture Flowchart
 
 ```mermaid
-flowchart TD
-    A["PIMA Indians Diabetes Dataset (768 samples, 8 features)"] --> B["Preprocessing<br/>0s -> NaN in Glucose, BP, SkinThickness, Insulin, BMI<br/>Median imputation + StandardScaler"]
-    B --> C["Feature Selection<br/>SelectKBest (ANOVA F-score), Top 4:<br/>Glucose, BMI, Age, Pregnancies"]
-    C --> D["Stratified Split<br/>90/10 baseline & 10-fold Stratified CV"]
+flowchart LR
+    subgraph Data["1. Data & Preprocessing"]
+        direction TB
+        A["PIMA Dataset<br/>(768 rows, 8 features)"] --> B["Zero-to-Median Imputation<br/>+ StandardScaler"]
+        B --> C["ANOVA Top-4 Features<br/>Glucose, BMI, Age, Pregnancies"]
+    end
 
-    D --> E["Training Fold Only"]
-    D --> F["Test Fold (Unseen)"]
+    C --> D{"Stratified Split<br/>90/10 & 10-Fold CV"}
 
-    E --> G["SMOTE (Training Fold Only)"]
-    G --> H1["Random Forest (150, depth=8)"]
-    G --> H2["Gradient Boosting (150, lr=0.01)"]
-    G --> H3["SVC (C=1.2, prob=True)"]
+    subgraph Train["2. In-Fold Training & OOF Stacking"]
+        direction TB
+        E["Training Fold Only<br/>+ SMOTE"] --> H1["Random Forest<br/>(150, depth=8)"]
+        E --> H2["Gradient Boosting<br/>(150, lr=0.01)"]
+        E --> H3["SVC<br/>(C=1.2, prob=True)"]
+        H1 --> I["5-Fold OOF<br/>Predictions"]
+        H2 --> I
+        H3 --> I
+        I --> J["CatBoost Meta-Learner<br/>(lr=0.0001, depth=5, iter=200)"]
+    end
 
-    H1 --> I["5-Fold Out-of-Fold (OOF) Predictions"]
-    H2 --> I
-    H3 --> I
+    D -->|"Train"| E
+    D -->|"Unseen Test"| L["Evaluation<br/>Acc, Prec, Rec, F1, AUC, CM"]
 
-    I --> J["CatBoost Meta-Learner (lr=0.0001, depth=5, iter=200)"]
-    J --> K["Stacked Ensemble Model"]
+    subgraph Out["3. Outputs & XAI"]
+        direction TB
+        K["Stacked Ensemble"] --> L
+        K --> M["SHAP (Global/Local)<br/>+ LIME (Local)"]
+        K --> N["Flask Web App<br/>(Risk + SHAP Chart)"]
+    end
 
-    F --> L["Evaluation (Acc, Prec, Rec, F1, AUC, CM)"]
-    K --> L
-    K --> M["Explainability: SHAP (Global & Local) + LIME (Local)"]
-    K --> N["Single-Page Web App (Input -> Risk + SHAP Chart)"]
+    J --> K
 ```
 
 ---
