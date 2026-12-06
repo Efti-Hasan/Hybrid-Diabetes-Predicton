@@ -82,6 +82,7 @@ We followed the core feature pipeline and model family from the reference paper,
 
 ```text
 .
+├── .github/workflows/ci.yml    # GitHub Actions CI workflow
 ├── app.py                      # Flask web app
 ├── train.py                    # Runs 90/10 split, 10-fold CV, ablation, XAI, saves model bundle
 ├── diabetes.csv                # PIMA Indians Diabetes dataset
@@ -97,8 +98,10 @@ We followed the core feature pipeline and model family from the reference paper,
 │   ├── models.py
 │   ├── evaluate.py
 │   └── explain.py
-└── templates/
-    └── index.html              # Single-page predictor landing page
+├── templates/
+│   └── index.html              # Single-page predictor landing page
+└── tests/
+    └── test_pipeline.py        # Unit and endpoint tests
 ```
 
 ---
@@ -121,6 +124,14 @@ python app.py
 ```
 
 Open `http://127.0.0.1:5000` in your browser.
+
+---
+
+## Testing
+
+```bash
+python -m unittest discover -s tests -v
+```
 
 ---
 
