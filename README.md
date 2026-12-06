@@ -15,7 +15,13 @@ Awan SF, Irfan K, Butt UM, Letchmunan S, Hassan FH. *Explainable diabetes predic
 
 This project predicts whether a patient is diabetic or non-diabetic from routine clinical measurements (`Glucose`, `BMI`, `Age`, `Pregnancies`) on the **PIMA Indians Diabetes dataset** (768 patients) and explains each prediction using **SHAP** and **LIME**. It uses a two-level stacked ensemble (**Random Forest + Gradient Boosting + SVC → CatBoost**) evaluated with **10-fold stratified cross-validation** and **out-of-fold (OOF) stacking** so no training information leaks into test folds, paired with a single-page Flask web app for live predictions.
 
-![Architecture Flowchart](outputs/architecture_flowchart.gif)
+---
+
+## Architecture
+
+<div align="center">
+  <img src="outputs/architecture-flow.svg" alt="Architecture flow from PIMA clinical data to explainable prediction" width="100%"/>
+</div>
 
 ---
 
