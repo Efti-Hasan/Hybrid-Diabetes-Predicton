@@ -11,6 +11,14 @@ Awan SF, Irfan K, Butt UM, Letchmunan S, Hassan FH. *Explainable diabetes predic
 
 ---
 
+## Overview
+
+This project predicts whether a patient is diabetic or non-diabetic from routine clinical measurements (`Glucose`, `BMI`, `Age`, `Pregnancies`) on the **PIMA Indians Diabetes dataset** (768 patients) and explains each prediction using **SHAP** and **LIME**. It uses a two-level stacked ensemble (**Random Forest + Gradient Boosting + SVC → CatBoost**) evaluated with **10-fold stratified cross-validation** and **out-of-fold (OOF) stacking** so no training information leaks into test folds, paired with a single-page Flask web app for live predictions.
+
+![Architecture Flowchart](outputs/architecture_flowchart.gif)
+
+---
+
 ## Reference Paper vs. Our Proposed Implementation
 
 We followed the core feature pipeline and model family from the reference paper, while addressing two key limitations that the authors themselves highlighted:
@@ -27,12 +35,6 @@ We followed the core feature pipeline and model family from the reference paper,
 
 > **Why is our 10-fold CV accuracy (76.54%) lower than the paper's single 90/10 split (86%)?**  
 > Training the meta-learner on out-of-fold predictions and fitting scaling/SMOTE strictly inside each fold eliminates optimistic data leakage, and averaging across all 10 folds removes single-split luck. This gives a realistic estimate of how the model generalizes to unseen patients.
-
----
-
-## Architecture Flowchart
-
-![Architecture Flowchart](outputs/architecture_flowchart.gif)
 
 ---
 
