@@ -32,7 +32,7 @@ We followed the core feature pipeline and model family from the reference paper,
 
 ## Architecture Flowchart
 
-![Architecture Flowchart](outputs/architecture_flowchart.png)
+![Architecture Flowchart](outputs/architecture_flowchart.gif)
 
 ---
 
