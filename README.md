@@ -4,7 +4,7 @@ CSE 466 (Section 9) project implementing our proposed methodology on the PIMA In
 
 **Team:**
 - Efti Hasan (ID: 233031412)
-- Md Abdullah Al Jamee (ID: 233028912)
+- Muhammad Abdullah Al Jamee (ID: 233028912)
 
 **Reference Paper:**  
 Awan SF, Irfan K, Butt UM, Letchmunan S, Hassan FH. *Explainable diabetes prediction using a stacked ensemble framework.* PLoS One. 2026;21(9):e0352313.
