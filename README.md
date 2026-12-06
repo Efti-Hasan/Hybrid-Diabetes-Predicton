@@ -15,13 +15,47 @@ Awan SF, Irfan K, Butt UM, Letchmunan S, Hassan FH. *Explainable diabetes predic
 
 This project predicts whether a patient is diabetic or non-diabetic from routine clinical measurements (`Glucose`, `BMI`, `Age`, `Pregnancies`) on the **PIMA Indians Diabetes dataset** (768 patients) and explains each prediction using **SHAP** and **LIME**. It uses a two-level stacked ensemble (**Random Forest + Gradient Boosting + SVC → CatBoost**) evaluated with **10-fold stratified cross-validation** and **out-of-fold (OOF) stacking** so no training information leaks into test folds, paired with a single-page Flask web app for live predictions.
 
----
-
-## Architecture
-
 <div align="center">
   <img src="outputs/architecture-flow.svg" alt="Architecture flow from PIMA clinical data to explainable prediction" width="100%"/>
 </div>
+
+---
+
+## Architecture Flowchart
+
+```mermaid
+flowchart LR
+    subgraph Data["1. Data & Preprocessing"]
+        direction TB
+        A["PIMA Dataset<br/>(768 rows, 8 features)"] --> B["Zero-to-Median Imputation<br/>+ StandardScaler"]
+        B --> C["ANOVA Top-4 Features<br/>Glucose, BMI, Age, Pregnancies"]
+    end
+
+    C --> D{"Stratified Split<br/>90/10 & 10-Fold CV"}
+
+    subgraph Train["2. In-Fold Training & OOF Stacking"]
+        direction TB
+        E["Training Fold Only<br/>+ SMOTE"] --> H1["Random Forest<br/>(150, depth=8)"]
+        E --> H2["Gradient Boosting<br/>(150, lr=0.01)"]
+        E --> H3["SVC<br/>(C=1.2, prob=True)"]
+        H1 --> I["5-Fold OOF<br/>Predictions"]
+        H2 --> I
+        H3 --> I
+        I --> J["CatBoost Meta-Learner<br/>(lr=0.0001, depth=5, iter=200)"]
+    end
+
+    D -->|"Train"| E
+    D -->|"Unseen Test"| L["Evaluation<br/>Acc, Prec, Rec, F1, AUC, CM"]
+
+    subgraph Out["3. Outputs & XAI"]
+        direction TB
+        K["Stacked Ensemble"] --> L
+        K --> M["SHAP (Global/Local)<br/>+ LIME (Local)"]
+        K --> N["Flask Web App<br/>(Risk + SHAP Chart)"]
+    end
+
+    J --> K
+```
 
 ---
 
