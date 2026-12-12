@@ -549,28 +549,62 @@
     footer {
       background: #07191d;
       color: #cbd5e1;
-      padding: 18px 20px;
-      font-size: 0.81rem;
+      padding: 20px;
+      font-size: 0.8rem;
       border-top: 1px solid rgba(94, 234, 212, 0.14);
     }
 
     .footer-inner {
       max-width: 1060px;
       margin: 0 auto;
+    }
+
+    .footer-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      color: #5eead4;
+      margin-bottom: 10px;
+    }
+
+    .flow-strip {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .footer-inner a {
-      color: #5eead4;
-      text-decoration: none;
+    .flow-node {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(94, 234, 212, 0.25);
+      border-radius: 8px;
+      padding: 7px 12px;
+      color: #f0fdfa;
+      font-size: 0.78rem;
       font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
     }
 
-    .footer-inner a:hover { text-decoration: underline; }
+    .flow-node span {
+      font-size: 0.69rem;
+      font-weight: 400;
+      color: #99f6e4;
+    }
+
+    .flow-node.highlight {
+      background: rgba(20, 184, 166, 0.18);
+      border-color: rgba(94, 234, 212, 0.5);
+    }
+
+    .flow-arrow {
+      color: #5eead4;
+      font-weight: 700;
+      font-size: 0.95rem;
+      user-select: none;
+    }
   </style>
 </head>
 <body>
@@ -717,11 +751,17 @@
 
   <footer>
     <div class="footer-inner">
-      <div>
-        <strong>How it works:</strong> Median imputation &amp; standard scaling &rarr; RF + GB + SVC (OOF) &rarr; CatBoost meta-learner &rarr; SHAP attribution.
-      </div>
-      <div>
-        CSE 466 (Sec 9) &middot; <a href="https://github.com/Efti-Hasan/Hybrid-Diabetes-Predicton" target="_blank" rel="noopener">GitHub Repo &amp; Papers</a>
+      <div class="footer-label">How It Works</div>
+      <div class="flow-strip">
+        <div class="flow-node">1. Clinical Inputs<span>Glucose · BMI · Age · Pregnancies</span></div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-node">2. Preprocessing<span>0 to median · Z-score scaling</span></div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-node">3. Base Learners<span>RF · GB · SVC (5-fold OOF)</span></div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-node highlight">4. CatBoost Meta<span>Stacked risk probability</span></div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-node highlight">5. SHAP Explainability<span>Per-feature attribution</span></div>
       </div>
     </div>
   </footer>
