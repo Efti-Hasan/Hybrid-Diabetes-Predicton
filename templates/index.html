@@ -549,8 +549,8 @@
     footer {
       background: #07191d;
       color: #cbd5e1;
-      padding: 20px;
-      font-size: 0.8rem;
+      padding: 14px 20px;
+      font-size: 0.78rem;
       border-top: 1px solid rgba(94, 234, 212, 0.14);
     }
 
@@ -560,50 +560,66 @@
     }
 
     .footer-label {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       font-weight: 700;
       color: #5eead4;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .flow-strip {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 4px;
       flex-wrap: wrap;
     }
 
     .flow-node {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(94, 234, 212, 0.25);
-      border-radius: 8px;
-      padding: 7px 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(94, 234, 212, 0.22);
+      border-radius: 7px;
+      padding: 5px 10px;
       color: #f0fdfa;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 600;
       display: flex;
       flex-direction: column;
       gap: 1px;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
     }
 
     .flow-node span {
-      font-size: 0.69rem;
+      font-size: 0.66rem;
       font-weight: 400;
       color: #99f6e4;
     }
 
-    .flow-node.highlight {
-      background: rgba(20, 184, 166, 0.18);
-      border-color: rgba(94, 234, 212, 0.5);
+    .flow-node.active-step {
+      background: rgba(20, 184, 166, 0.24);
+      border-color: #5eead4;
+      box-shadow: 0 0 12px rgba(94, 234, 212, 0.22);
+      transform: translateY(-1px);
     }
 
-    .flow-arrow {
-      color: #5eead4;
-      font-weight: 700;
-      font-size: 0.95rem;
-      user-select: none;
+    .flow-arrow-svg {
+      width: 26px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .flow-dash {
+      fill: none;
+      stroke: #5eead4;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: 4 4;
+      animation: flowDash 0.9s linear infinite;
+    }
+
+    @keyframes flowDash {
+      from { stroke-dashoffset: 16; }
+      to { stroke-dashoffset: 0; }
     }
   </style>
 </head>
@@ -752,16 +768,16 @@
   <footer>
     <div class="footer-inner">
       <div class="footer-label">How It Works</div>
-      <div class="flow-strip">
-        <div class="flow-node">1. Clinical Inputs<span>Glucose · BMI · Age · Pregnancies</span></div>
-        <div class="flow-arrow">&rarr;</div>
-        <div class="flow-node">2. Preprocessing<span>0 to median · Z-score scaling</span></div>
-        <div class="flow-arrow">&rarr;</div>
-        <div class="flow-node">3. Base Learners<span>RF · GB · SVC (5-fold OOF)</span></div>
-        <div class="flow-arrow">&rarr;</div>
-        <div class="flow-node highlight">4. CatBoost Meta<span>Stacked risk probability</span></div>
-        <div class="flow-arrow">&rarr;</div>
-        <div class="flow-node highlight">5. SHAP Explainability<span>Per-feature attribution</span></div>
+      <div class="flow-strip" id="flow-strip">
+        <div class="flow-node active-step">1. Inputs<span>Glucose · BMI · Age · Preg</span></div>
+        <svg class="flow-arrow-svg" viewBox="0 0 26 14"><path class="flow-dash" d="M2 7 H20"/><path d="M18 3 L24 7 L18 11 Z" fill="#5eead4"/></svg>
+        <div class="flow-node">2. Preprocess<span>0 → median · Z-score</span></div>
+        <svg class="flow-arrow-svg" viewBox="0 0 26 14"><path class="flow-dash" d="M2 7 H20"/><path d="M18 3 L24 7 L18 11 Z" fill="#5eead4"/></svg>
+        <div class="flow-node">3. Base Models<span>RF · GB · SVC (OOF)</span></div>
+        <svg class="flow-arrow-svg" viewBox="0 0 26 14"><path class="flow-dash" d="M2 7 H20"/><path d="M18 3 L24 7 L18 11 Z" fill="#5eead4"/></svg>
+        <div class="flow-node">4. CatBoost Meta<span>Stacked probability</span></div>
+        <svg class="flow-arrow-svg" viewBox="0 0 26 14"><path class="flow-dash" d="M2 7 H20"/><path d="M18 3 L24 7 L18 11 Z" fill="#5eead4"/></svg>
+        <div class="flow-node">5. SHAP<span>Feature impact</span></div>
       </div>
     </div>
   </footer>
@@ -798,6 +814,12 @@
     const clinicalNote = document.getElementById("clinical-note");
     const shapChart = document.getElementById("shap-chart");
     const CIRCUMFERENCE = 175.9;
+    const flowNodes = document.querySelectorAll("#flow-strip .flow-node");
+    let flowIdx = 0;
+    setInterval(() => {
+      flowNodes.forEach((n, idx) => n.classList.toggle("active-step", idx === flowIdx));
+      flowIdx = (flowIdx + 1) % flowNodes.length;
+    }, 1100);
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
