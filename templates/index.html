@@ -207,6 +207,26 @@
       letter-spacing: -0.015em;
     }
 
+    .card-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .heading-icon {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      color: var(--primary);
+    }
+
+    .heading-icon svg { width: 17px; height: 17px; }
+
     .card-sub {
       margin: 0 0 16px;
       font-size: 0.83rem;
@@ -226,8 +246,8 @@
       color: var(--ink-soft);
       font-size: 0.76rem;
       font-weight: 600;
-      padding: 6px 8px;
-      border-radius: 7px;
+      padding: 7px 11px;
+      border-radius: 6px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -262,29 +282,55 @@
       color: var(--muted);
     }
 
+    .field-control {
+      position: relative;
+    }
+
+    .field-control svg {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      width: 17px;
+      height: 17px;
+      color: #555555;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
     .field input {
       width: 100%;
-      padding: 9px 12px;
-      border: 1px solid #cbd5e1;
+      min-height: 44px;
+      padding: 9px 12px 9px 39px;
+      border: 1px solid #c6c6c6;
       border-radius: 8px;
       font-size: 0.94rem;
-      color: var(--ink);
+      color: var(--text);
       background: #ffffff;
-      transition: border-color 0.15s, box-shadow 0.15s;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .field input:focus {
       outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.12);
+    }
+
+    .field input:focus-visible,
+    .preset-btn:focus-visible,
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid #111111;
+      outline-offset: 2px;
     }
 
     .btn-predict {
       width: 100%;
       background: var(--accent);
       color: #fff;
-      border: none;
-      border-radius: 9px;
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      min-height: 46px;
       padding: 11px 16px;
       font-size: 0.94rem;
       font-weight: 650;
@@ -693,7 +739,16 @@
   <main>
     <div class="grid">
       <div class="card">
-        <h2>Patient Measurements</h2>
+        <div class="card-heading">
+          <span class="heading-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 4h8M9 2h6v4H9z"></path>
+              <path d="M6 4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1"></path>
+              <path d="M8 12h8M12 8v8"></path>
+            </svg>
+          </span>
+          <h2>Patient Measurements</h2>
+        </div>
         <p class="card-sub">Load a clinical sample or enter values below.</p>
 
         <div class="presets">
@@ -708,28 +763,40 @@
               <label for="Glucose">Plasma Glucose</label>
               <span class="unit">mg/dL &middot; normal 70&ndash;140</span>
             </div>
-            <input type="number" step="any" min="0" id="Glucose" name="Glucose" required value="148" />
+            <div class="field-control">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7 17.7 8.4a8 8 0 1 1-11.4 0L12 2.7Z"></path></svg>
+              <input type="number" step="any" min="0" id="Glucose" name="Glucose" required value="148" />
+            </div>
           </div>
           <div class="field">
             <div class="field-head">
               <label for="BMI">Body Mass Index (BMI)</label>
               <span class="unit">kg/m&sup2; &middot; normal 18.5&ndash;24.9</span>
             </div>
-            <input type="number" step="any" min="0" id="BMI" name="BMI" required value="33.6" />
+            <div class="field-control">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M8 10a4 4 0 0 1 8 0M12 10l2-2"></path></svg>
+              <input type="number" step="any" min="0" id="BMI" name="BMI" required value="33.6" />
+            </div>
           </div>
           <div class="field">
             <div class="field-head">
               <label for="Age">Age</label>
               <span class="unit">years</span>
             </div>
-            <input type="number" step="1" min="1" max="120" id="Age" name="Age" required value="50" />
+            <div class="field-control">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+              <input type="number" step="1" min="1" max="120" id="Age" name="Age" required value="50" />
+            </div>
           </div>
           <div class="field">
             <div class="field-head">
               <label for="Pregnancies">Pregnancies</label>
               <span class="unit">count</span>
             </div>
-            <input type="number" step="1" min="0" max="25" id="Pregnancies" name="Pregnancies" required value="6" />
+            <div class="field-control">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7 7-7Z"></path></svg>
+              <input type="number" step="1" min="0" max="25" id="Pregnancies" name="Pregnancies" required value="6" />
+            </div>
           </div>
 
           <button type="submit" class="btn-predict" id="submit-btn">Predict &amp; Explain</button>
