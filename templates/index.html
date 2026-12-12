@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Diabetes Risk Predictor</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M16 7c-3.5 5-6 8.2-6 11.5a6 6 0 0 0 12 0C22 15.2 19.5 12 16 7z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111111'/%3E%3Cpath d='M16 7c-3.5 5-6 8.2-6 11.5a6 6 0 0 0 12 0C22 15.2 19.5 12 16 7z' fill='%23ffffff'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #f9f9f9;
@@ -481,7 +481,7 @@
       gap: 12px;
     }
 
-    .leg-neg { color: #0f766e; font-weight: 600; }
+    .leg-neg { color: #4b5563; font-weight: 600; }
     .leg-pos { color: var(--danger); font-weight: 600; }
 
     .shap-chart {
@@ -956,13 +956,13 @@
       <div class="footer-label">How It Works</div>
       <div class="flow-strip" id="flow-strip">
         <div class="flow-node active-step">1. Inputs<span>Glucose · BMI · Age · Preg</span></div>
-        <svg class="flow-arrow-svg" viewBox="0 0 26 14"><path class="flow-dash" d="M2 7 H20"/><path d="M18 3 L24 7 L18 11 Z" fill="#5eead4"/></svg>
+        <svg class="flow-arrow-svg" viewBox="0 0 26 14"><path class="flow-dash" d="M2 7 H20"/><path d="M18 3 L24 7 L18 11 Z" fill="#bdbdbd"/></svg>
         <div class="flow-node">2. Preprocess<span>0 → median · Z-score</span></div>
-        <svg class="flow-arrow-svg" viewBox="0 0 26 14"><path class="flow-dash" d="M2 7 H20"/><path d="M18 3 L24 7 L18 11 Z" fill="#5eead4"/></svg>
+        <svg class="flow-arrow-svg" viewBox="0 0 26 14"><path class="flow-dash" d="M2 7 H20"/><path d="M18 3 L24 7 L18 11 Z" fill="#bdbdbd"/></svg>
         <div class="flow-node">3. Base Models<span>RF · GB · SVC (OOF)</span></div>
-        <svg class="flow-arrow-svg" viewBox="0 0 26 14"><path class="flow-dash" d="M2 7 H20"/><path d="M18 3 L24 7 L18 11 Z" fill="#5eead4"/></svg>
+        <svg class="flow-arrow-svg" viewBox="0 0 26 14"><path class="flow-dash" d="M2 7 H20"/><path d="M18 3 L24 7 L18 11 Z" fill="#bdbdbd"/></svg>
         <div class="flow-node">4. CatBoost Meta<span>Stacked probability</span></div>
-        <svg class="flow-arrow-svg" viewBox="0 0 26 14"><path class="flow-dash" d="M2 7 H20"/><path d="M18 3 L24 7 L18 11 Z" fill="#5eead4"/></svg>
+        <svg class="flow-arrow-svg" viewBox="0 0 26 14"><path class="flow-dash" d="M2 7 H20"/><path d="M18 3 L24 7 L18 11 Z" fill="#bdbdbd"/></svg>
         <div class="flow-node">5. SHAP<span>Feature impact</span></div>
       </div>
     </div>
