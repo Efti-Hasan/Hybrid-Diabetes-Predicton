@@ -7,17 +7,22 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M16 7c-3.5 5-6 8.2-6 11.5a6 6 0 0 0 12 0C22 15.2 19.5 12 16 7z' fill='%23ffffff'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #f4f7f9;
+      --bg: #f9f9f9;
       --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --ink: #0f172a;
-      --ink-soft: #334155;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --accent: #0f766e;
-      --accent-hover: #0d5e58;
-      --accent-soft: #f0fdfa;
-      --accent-border: #99f6e4;
+      --surface-alt: #f3f3f3;
+      --navy: #111111;
+      --text: #1b1b1b;
+      --muted: #5f6368;
+      --border: #dedede;
+      --primary: #171717;
+      --primary-hover: #333333;
+      --primary-soft: #eeeeee;
+      --ink: var(--text);
+      --ink-soft: var(--text);
+      --accent: var(--primary);
+      --accent-hover: var(--primary-hover);
+      --accent-soft: var(--primary-soft);
+      --accent-border: var(--border);
       --danger: #dc2626;
       --danger-bg: #fef2f2;
       --danger-border: #fecaca;
@@ -35,25 +40,24 @@
       flex-direction: column;
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
-      color: var(--ink);
+      color: var(--text);
       line-height: 1.5;
     }
 
     header {
-      background: radial-gradient(circle at 85% 20%, rgba(20, 184, 166, 0.22), transparent 45%),
-                  linear-gradient(135deg, #07191d 0%, #0d2b30 60%, #103b3e 100%);
-      color: #f8fafc;
-      border-bottom: 1px solid rgba(94, 234, 212, 0.18);
-      padding: 22px 20px;
+      background: #111111;
+      color: #ffffff;
+      border-bottom: 1px solid #303030;
+      padding: 20px;
     }
 
     .header-inner {
-      max-width: 1060px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 20px;
+      gap: 24px;
       flex-wrap: wrap;
     }
 
@@ -141,16 +145,16 @@
 
     main {
       flex: 1;
-      max-width: 1060px;
+      max-width: 1120px;
       width: 100%;
-      margin: 28px auto;
-      padding: 0 20px;
+      margin: 32px auto;
+      padding: 0 24px;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: 370px 1fr;
-      gap: 22px;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 24px;
       align-items: start;
     }
 
@@ -173,14 +177,15 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 24px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 2px 8px rgba(17, 17, 17, 0.04);
     }
 
     .card h2 {
       margin: 0 0 4px;
       font-size: 1.06rem;
       font-weight: 700;
-      color: var(--ink);
+      color: var(--navy);
+      letter-spacing: -0.015em;
     }
 
     .card-sub {
@@ -565,7 +570,7 @@
     }
 
     .footer-inner {
-      max-width: 1060px;
+      max-width: 1120px;
       margin: 0 auto;
       text-align: center;
     }
