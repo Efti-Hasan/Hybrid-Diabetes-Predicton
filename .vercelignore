@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+artifacts/diabetes_bundle.joblib
+docs/
+notebooks/
+outputs/
+tests/
+train.py
+src/data.py
+src/evaluate.py
+src/explain.py
+catboost_info/
